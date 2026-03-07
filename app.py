@@ -4,15 +4,15 @@ import pickle
 
 app = Flask(__name__)
 
-# Load trained pipeline/model
-model = pickle.load(open("fraud_model.pkl", "rb"))
+# Load trained model
+with open("fraud_model.pkl", "rb") as f:
+    model = pickle.load(f)
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
-
-@app.route('/predict', methods=['POST'])
+@app.route("/predict", methods=["POST"])
 def predict():
 
     property_claim = float(request.form['property_claim'])
@@ -41,9 +41,10 @@ def predict():
         result = "⚠ Fraudulent Claim Detected"
     else:
         result = "✓ Legitimate Claim"
-    result = f"{result} (Fraud Risk: {round(prob*100,2)}%)"
-    return render_template('index.html', prediction_text=result)
 
+    result = f"{result} (Fraud Risk: {round(prob*100,2)}%)"
+
+    return render_template("index.html", prediction_text=result)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
