@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Insurance Fraud Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="top-banner">
+
+<div class="title-area">
+
+<img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+<div>
+<h1>Insurance <span>Fraud Detection</span></h1>
+<p>Identify Fraudulent Claims Easily</p>
+</div>
+
+</div>
+
+<div class="line"></div>
+
+</div>
+
+<div class="background">
+
+<div class="left-bg"></div>
+<div class="right-bg"></div>
+
+<div class="card">
+
+<h2>Enter Claim Details</h2>
+
+<form action="/predict" method="post">
+
+<div class="grid">
+
+<div>
+<label>Property Claim</label>
+<input type="number" name="property_claim" required>
+</div>
+
+<div>
+<label>Total Claim Amount</label>
+<input type="number" name="total_claim_amount" required>
+</div>
+
+<div>
+<label>Vehicle Claim</label>
+<input type="number" name="vehicle_claim" required>
+</div>
+
+<div>
+<label>Months as Customer</label>
+<input type="number" name="months_as_customer" required>
+</div>
+
+<div>
+<label>Policy Deductable</label>
+<input type="number" name="policy_deductable" required>
+</div>
+
+<div>
+<label>Policy Annual Premium</label>
+<input type="number" name="policy_annual_premium" required>
+</div>
+
+<div>
+<label>Injury Claim</label>
+<input type="number" name="injury_claim" required>
+</div>
+
+<div>
+<label>Incident Hour</label>
+<select name="incident_hour_of_the_day">
+
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+<option>13</option>
+<option>14</option>
+<option>15</option>
+<option>16</option>
+<option>17</option>
+<option>18</option>
+<option>19</option>
+<option>20</option>
+<option>21</option>
+<option>22</option>
+<option>23</option>
+
+</select>
+</div>
+
+</div>
+
+<button type="submit" class="predict-btn">
+
+🔎 Predict Fraud
+
+</button>
+
+</form>
+
+<div class="result">
+
+{{ prediction_text }}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
